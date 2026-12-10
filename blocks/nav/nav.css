@@ -6,14 +6,13 @@
   justify-content: space-between;
   padding: 0 2rem;
   height: 64px;
-  background-color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
-/* Brand / Logo */
 .nav a[href="/"] {
   font-size: 1.4rem;
   font-weight: 700;
@@ -21,7 +20,6 @@
   text-decoration: none;
 }
 
-/* Nav links container */
 .nav ul {
   display: flex;
   list-style: none;
@@ -30,21 +28,19 @@
   gap: 2rem;
 }
 
-/* Individual nav links */
 .nav ul li a {
   font-size: 1rem;
   font-weight: 500;
-  color: #333333;
+  color: #333;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .nav ul li a:hover {
-  color: #0066cc;
+  color: #06c;
 }
 
-/* Responsive - mobile */
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .nav {
     flex-direction: column;
     height: auto;
@@ -59,7 +55,6 @@
   }
 }
 
-/* Hamburger button */
 .nav-hamburger {
   display: none;
   flex-direction: column;
@@ -78,19 +73,19 @@
   transition: all 0.3s ease;
 }
 
-/* Hamburger open state */
-.nav-hamburger--open span:nth-child(1) {
+.nav-hamburger-open span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
-.nav-hamburger--open span:nth-child(2) {
+
+.nav-hamburger-open span:nth-child(2) {
   opacity: 0;
 }
-.nav-hamburger--open span:nth-child(3) {
+
+.nav-hamburger-open span:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Show hamburger on mobile */
-@media (max-width: 768px) {
+@media (width <= 768px) {
   .nav-hamburger {
     display: flex;
   }
@@ -100,7 +95,7 @@
     width: 100%;
   }
 
-  .nav-links--open {
+  .nav-links-open {
     display: block;
   }
 }
