@@ -21,7 +21,7 @@
         const { origin, pathname } = new URL(document.referrer);
         if (origin === window.location.origin) {
           const backBtn = document.createElement('a');
-          backBtn.classList.add('button', 'error-button-back');
+          backBtn.classList.add('button', 'secondary', 'error-button-back');
           backBtn.href = pathname;
           backBtn.textContent = 'Go back';
           backBtn.title = 'Go back';
@@ -38,17 +38,110 @@
   <link rel="stylesheet" href="/styles/styles.css">
   <style>
     main.error {
-      min-height: calc(100vh - var(--nav-height));
-      display: flex;
+      box-sizing: border-box;
+      display: grid;
+      min-height: min(760px, calc(100svh - var(--nav-height) - 120px));
+      place-items: center;
+      padding: clamp(32px, 8vw, 96px) 24px;
+      background:
+        radial-gradient(circle at 15% 20%, rgb(59 99 251 / 8%), transparent 32%),
+        var(--light-color);
+    }
+
+    main.error > .section {
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       align-items: center;
+      gap: clamp(32px, 7vw, 88px);
+      width: min(100%, 1080px);
+      margin: 0;
+      padding: clamp(28px, 6vw, 72px);
+      border: 1px solid #dadada;
+      border-radius: 20px;
+      background: var(--background-color);
+    }
+
+    main.error .error-illustration {
+      display: grid;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, var(--background-color) 0 57%, transparent 58%),
+        var(--light-color);
+      color: var(--link-color);
     }
 
     main.error .error-number {
-      width: 100%;
+      font-family: var(--heading-font-family);
+      font-size: clamp(5.5rem, 15vw, 12rem);
+      font-weight: 700;
+      letter-spacing: -0.08em;
+      line-height: 1;
     }
 
-    main.error .error-number text {
-      font-family: monospace;
+    main.error .error-copy {
+      max-width: 480px;
+    }
+
+    main.error .error-eyebrow {
+      margin: 0 0 12px;
+      color: var(--link-color);
+      font-size: var(--body-font-size-xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    main.error .error-message {
+      margin: 0 0 16px;
+      font-size: clamp(2.25rem, 5vw, var(--heading-font-size-xxl));
+      line-height: 1.1;
+    }
+
+    main.error .error-description {
+      margin: 0;
+      color: var(--dark-color);
+      font-size: var(--body-font-size-s);
+    }
+
+    main.error .button-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0 0;
+    }
+
+    main.error .button-container .button {
+      margin: 0;
+    }
+
+    @media (width < 700px) {
+      main.error {
+        min-height: 0;
+        padding: 32px 16px;
+      }
+
+      main.error > .section {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 28px 24px;
+        border-radius: 16px;
+      }
+
+      main.error .error-illustration {
+        width: min(100%, 260px);
+        margin: auto;
+      }
+
+      main.error .error-copy {
+        text-align: center;
+      }
+
+      main.error .button-container {
+        justify-content: center;
+      }
     }
   </style>
   <link rel="stylesheet" href="/styles/lazy-styles.css">
@@ -58,13 +151,17 @@
   <header></header>
   <main class="error">
     <div class="section">
-      <svg viewBox="1 0 38 18" class="error-number">
-        <text x="0" y="17">404</text>
-      </svg>
-      <h2 class="error-message">Page Not Found</h2>
-      <p class="button-container">
-        <a href="/" class="button secondary error-button-home">Go home</a>
-      </p>
+      <div class="error-illustration" aria-hidden="true">
+        <span class="error-number">404</span>
+      </div>
+      <div class="error-copy">
+        <p class="error-eyebrow">Error 404</p>
+        <h1 class="error-message">This page went missing.</h1>
+        <p class="error-description">The page may have moved, or the link may be out of date. Let's get you back on track.</p>
+        <p class="button-container">
+          <a href="/" class="button accent error-button-home">Go home</a>
+        </p>
+      </div>
     </div>
   </main>
   <footer></footer>
