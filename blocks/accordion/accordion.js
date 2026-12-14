@@ -35,5 +35,5 @@ export default function decorate(block) {
     details.append(summary, content);
 
     row.replaceWith(details);
-     });
+  });
 }
