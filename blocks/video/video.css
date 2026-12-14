@@ -1,0 +1,103 @@
+/* Video block */
+
+.video {
+  width: 100%;
+}
+
+/* Responsive video container */
+
+.video .video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #000;
+  border-radius: 8px;
+}
+
+/* Video play button */
+
+.video .video-play-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Video thumbnail */
+
+.video .video-thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Play icon */
+
+.video .video-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 52px;
+  border-radius: 12px;
+  background-color: #c00;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  transition: background-color 0.2s ease;
+  pointer-events: none;
+}
+
+/* Hover */
+
+.video .video-play-button:hover .video-play-icon {
+  background-color: #e00;
+}
+
+/* Keyboard accessibility */
+
+.video .video-play-button:focus-visible {
+  outline: 3px solid #1473e6;
+  outline-offset: -3px;
+}
+
+/* Embedded iframe */
+
+.video .video-container iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Mobile responsiveness */
+
+@media (width <= 600px) {
+  .video .video-container {
+    border-radius: 4px;
+  }
+
+  .video .video-play-icon {
+    width: 60px;
+    height: 44px;
+    font-size: 22px;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .video .video-play-icon {
+    transition: none;
+  }
+}
