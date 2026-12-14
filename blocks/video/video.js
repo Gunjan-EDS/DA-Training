@@ -12,7 +12,7 @@ function getYouTubeId(value) {
     let videoId = null;
 
     if (host === 'youtu.be' || host === 'www.youtu.be') {
-      videoId = url.pathname.split('/')[1];
+      videoId = url.pathname.split('/');
     } else if (host === 'youtube.com'
       || host === 'www.youtube.com'
       || host === 'm.youtube.com'
@@ -25,7 +25,7 @@ function getYouTubeId(value) {
         || url.pathname.startsWith('/shorts/')
         || url.pathname.startsWith('/live/')
       ) {
-        videoId = url.pathname.split('/')[2];
+        videoId = url.pathname.split('/');
       }
     }
 
