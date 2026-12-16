@@ -1,0 +1,178 @@
+/* listing: data-driven list of cards (structural styles only) */
+.listing {
+  --listing-gap: 24px;
+  --listing-border: #dadada;
+  --listing-skeleton: #ececec;
+}
+
+.listing .listing-status {
+  margin-block: 0 16px;
+}
+
+.listing .listing-status:empty {
+  margin: 0;
+}
+
+.listing .listing-status.listing-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.listing.is-error .listing-status {
+  font-weight: 600;
+}
+
+.listing .listing-retry {
+  margin-block: 0 16px;
+}
+
+.listing .listing-retry[hidden],
+.listing .listing-pagination[hidden] {
+  display: none;
+}
+
+.listing .listing-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--listing-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing .listing-list:empty {
+  display: none;
+}
+
+.listing .listing-card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: 1px solid var(--listing-border);
+  overflow: hidden;
+}
+
+.listing .listing-card-image {
+  aspect-ratio: 4 / 3;
+  line-height: 0;
+}
+
+.listing .listing-card-image picture,
+.listing .listing-card-image img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.listing .listing-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.listing .listing-card-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.listing .listing-card-fields {
+  margin: 0;
+}
+
+.listing .listing-card-fields > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+
+.listing .listing-card-fields dt {
+  font-weight: 600;
+}
+
+.listing .listing-card-fields dt::after {
+  content: ':';
+}
+
+.listing .listing-card-fields dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.listing .listing-card-more {
+  margin-block: auto 0;
+  padding-block-start: 8px;
+}
+
+/* loading skeleton */
+.listing .listing-skeleton {
+  gap: 12px;
+  padding: 16px;
+  min-block-size: 140px;
+}
+
+.listing .listing-skeleton span {
+  display: block;
+  block-size: 1em;
+  border-radius: 4px;
+  background: var(--listing-skeleton);
+  animation: listing-pulse 1.2s ease-in-out infinite;
+}
+
+.listing .listing-skeleton .listing-skeleton-title {
+  inline-size: 60%;
+  block-size: 1.4em;
+}
+
+.listing .listing-skeleton .listing-skeleton-line:last-child {
+  inline-size: 80%;
+}
+
+@keyframes listing-pulse {
+  50% { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listing .listing-skeleton span {
+    animation: none;
+  }
+}
+
+/* pagination */
+.listing .listing-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-block-start: var(--listing-gap);
+}
+
+.listing .listing-pagination button {
+  margin: 0;
+}
+
+.listing .listing-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (width >= 600px) {
+  .listing .listing-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .listing .listing-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
