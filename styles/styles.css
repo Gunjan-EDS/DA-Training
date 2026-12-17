@@ -323,3 +323,9 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+/* Repoless demo: one line of shared CSS, visible on every site */
+main h2 {
+  padding-block-end: 8px;
+  border-block-end: 4px solid #ff8c00;
+}
