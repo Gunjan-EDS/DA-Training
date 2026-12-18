@@ -323,3 +323,7 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+picture.dm-missing { display: block; min-height: 120px; background: #f2f2f2; }
+picture.dm-missing img { visibility: hidden; }
+
