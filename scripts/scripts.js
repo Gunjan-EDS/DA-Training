@@ -148,6 +148,7 @@ function decorateButtons(main) {
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  decorateDmImages(main);
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
