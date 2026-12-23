@@ -1,4 +1,5 @@
 import {
+  getMetadata,
   loadHeader,
   loadFooter,
   decorateIcons,
@@ -154,13 +155,27 @@ export function decorateMain(main) {
   decorateBlocks(main);
   decorateButtons(main);
 }
+/**
+ * Page language: the "lang" metadata (from the page or the metadata sheet),
+ * otherwise the first folder (/de -> de, /de-ch -> de-CH), otherwise "en".
+ * @returns {string} the language code for <html lang>
+ */
+function getPageLanguage() {
+  const fromMetadata = getMetadata('lang');
+  if (fromMetadata) return fromMetadata;
+  const [first = ''] = window.location.pathname.split('/').filter(Boolean);
+  const match = first.match(/^([a-z]{2})(?:-([a-z]{2}))?$/i);
+  if (!match) return 'en';
+  const [, language, region] = match;
+  return region ? `${language.toLowerCase()}-${region.toUpperCase()}` : language.toLowerCase();
+}
 
 /**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  document.documentElement.lang = getPageLanguage(); // was: = 'en';
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
